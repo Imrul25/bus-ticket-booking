@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Available Buses</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav>
+    <div class="logo">BusTicket</div>
+    <ul>
+        <li><a href="/">Home</a></li>
+        <% if (user) { %>
+            <li><a href="/logout">Logout</a></li>
+        <% } else { %>
+            <li><a href="/login">Login</a></li>
+        <% } %>
+    </ul>
+</nav>
+<div class="bus-list" id="results">
+    <h2>Available Buses</h2>
+    <div class="search-summary-card" id="searchSummary">
+        <div><strong>From:</strong> <%= search.from %></div>
+        <div><strong>To:</strong> <%= search.to %></div>
+        <div><strong>Date:</strong> <%= search.date %></div>
+        <div><strong>Options:</strong> <%= buses.length %> buses found</div>
+    </div>
+    <% if (buses.length === 0) { %>
+        <p style="text-align:center; margin-top:24px; color:#555;">No buses match your route. Try a different search.</p>
+    <% } else { %>
+        <% buses.forEach(bus => { %>
+            <div class="bus-card">
+                <div class="bus-card-left">
+                    <div class="bus-brand"><%= bus.name %></div>
+                    <div class="bus-route"><%= bus.route %></div>
+                    <div class="bus-meta">
+                        <span class="pill"><%= bus.depart_time %></span>
+                        <span class="pill"><%= bus.fare.toFixed(0) %> Tk</span>
+                    </div>
+                </div>
+                <div class="bus-card-right">
+                    <% if (bus.recommended) { %>
+                        <span class="pill" style="background:rgba(0,200,83,0.15); color:#046c29;">Recommended</span>
+                    <% } %>
+                    <a href="/seat/<%= bus.id %>"><button>Select Seat</button></a>
+                </div>
+            </div>
+        <% }); %>
+    <% } %>
+</div>
+</body>
+</html>

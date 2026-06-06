@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Select Seat</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav>
+    <div class="logo">BusTicket</div>
+    <ul>
+        <li><a href="/">Home</a></li>
+        <% if (user) { %>
+            <li><a href="/logout">Logout</a></li>
+        <% } else { %>
+            <li><a href="/login">Login</a></li>
+        <% } %>
+    </ul>
+</nav>
+
+<h2 class="seat-title">Select Your Seat</h2>
+<% const flashMessage = typeof message !== 'undefined' ? message : null; %>
+<% if (flashMessage) { %>
+    <div class="alert" style="max-width:720px;margin:12px auto;padding:12px;border-radius:8px;background:#fee2e2;color:#b91c1c;text-align:center;"><%= flashMessage %></div>
+<% } %>
+<div class="seat-area">
+    <div class="seat-container">
+        <% const columns = ['A','B','C','D']; %>
+        <% columns.forEach((column, colIndex) => { %>
+            <div class="col">
+                <% for (let number = 1; number <= 6; number++) {
+                    const seatName = `${column}${number}`;
+                    const disabled = reservedSeats.includes(seatName);
+                %>
+                    <label class="seat <%= disabled ? 'booked' : '' %>">
+                        <input form="seatForm" type="radio" name="seat" value="<%= seatName %>" <%= disabled ? 'disabled' : '' %> hidden>
+                        <span><%= seatName %></span>
+                    </label>
+                <% } %>
+            </div>
+            <% if (colIndex === 1) { %>
+                <div class="aisle"></div>
+            <% } %>
+        <% }); %>
+    </div>
+</div>
+
+<div class="booking-info" id="bookingBar">
+    <div class="booking-compact">
+        <div>
+            <div style="font-size:13px;color:#6b7280">Bus</div>
+            <div style="font-weight:700"><%= bus.name %></div>
+        </div>
+        <div>
+            <div style="font-size:13px;color:#6b7280">Route</div>
+            <div style="font-weight:700"><%= bus.route %></div>
+        </div>
+        <div>
+            <div style="font-size:13px;color:#6b7280">Departure</div>
+            <div style="font-weight:700"><%= bus.depart_time %></div>
+        </div>
+    </div>
+</div>
+
+<div class="form-container" style="max-width:720px; margin-top:220px;">
+    <form id="seatForm" method="post" action="/book">
+        <input type="hidden" name="busId" value="<%= bus.id %>">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+            <div>
+                <div style="font-size:13px;color:#6b7280">Selected Seat</div>
+                <div id="selectedSeat" style="font-weight:700;">None</div>
+            </div>
+            <div>
+                <div style="font-size:13px;color:#6b7280">Fare</div>
+                <div id="fare"><%= bus.fare.toFixed(0) %> Tk</div>
+            </div>
+            <button type="submit">Book Seat</button>
+        </div>
+    </form>
+</div>
+
+<script>
+const seatLabels = document.querySelectorAll('.seat');
+const selectedSeatEl = document.getElementById('selectedSeat');
+seatLabels.forEach(label => {
+    const input = label.querySelector('input');
+    if (!input || input.disabled) return;
+    label.addEventListener('click', () => {
+        seatLabels.forEach(l => l.classList.remove('selected'));
+        label.classList.add('selected');
+        input.checked = true;
+        selectedSeatEl.textContent = input.value;
+    });
+});
+</script>
+</body>
+</html>

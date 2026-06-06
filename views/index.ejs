@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bus Ticket Booking</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav>
+    <div class="logo">BusTicket</div>
+    <ul>
+        <% if (user) { %>
+            <li><a href="/">Home</a></li>
+            <li><a href="/logout">Logout</a></li>
+        <% } else { %>
+            <li><a href="/">Home</a></li>
+            <li><a href="/register">Register</a></li>
+            <li><a href="/login">Login</a></li>
+        <% } %>
+    </ul>
+</nav>
+<section class="hero">
+    <div class="overlay">
+        <h1>Book Bus Tickets Online</h1>
+        <p>Safe, Fast & Comfortable Journey</p>
+        <% if (message) { %>
+            <div class="alert"><%= message %></div>
+        <% } %>
+        <div class="search-box">
+            <form action="/search" method="post">
+                <input type="text" name="from" placeholder="From" />
+                <input type="text" name="to" placeholder="To" />
+                <input type="date" name="date" />
+                <button id="searchBtn" type="submit">Search Bus</button>
+            </form>
+        </div>
+    </div>
+</section>
+<footer>
+    <p>© 2026 Bus Ticket Booking System</p>
+</footer>
+</body>
+</html>

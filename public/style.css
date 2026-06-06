@@ -1,0 +1,292 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    /* Use Poppins (from Google Fonts) with Google Sans and system fallbacks */
+    font-family:'Poppins','Google Sans',Arial,sans-serif;
+}
+
+body{
+    background: url("/archive-static/seat selection/buspic.jpg") center/cover fixed no-repeat;
+    padding-top:70px; /* space for fixed navbar */
+}
+
+/* Navbar */
+
+nav{
+    background:rgba(0,0,0,0.12); /* more transparent */
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 60px;
+    position:fixed;
+    left:0;
+    right:0;
+    top:0;
+    z-index:10;
+    backdrop-filter:blur(10px);
+}
+
+.logo{
+    font-size:25px;
+    font-weight:bold;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+}
+
+nav ul li{
+    margin-left:20px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+}
+
+/* Hero */
+
+.hero{
+    position:relative;
+    height:100vh;
+    overflow:hidden;
+    background:transparent;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:url("/archive-static/seat selection/buspic.jpg");
+    background-size:cover;
+    background-position:center;
+    filter:blur(10px) brightness(0.85);
+    transform:scale(1.05);
+    z-index:0;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(5,15,30,0.25);
+    z-index:0;
+}
+
+.overlay{
+    position:relative;
+    z-index:1;
+    height:100%;
+    background:rgba(0,0,0,.5);
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+    text-align:center;
+}
+
+.overlay h1{
+    font-size:55px;
+}
+
+.overlay p{
+    margin:15px 0;
+    font-size:20px;
+}
+
+.search-box input,
+.search-box button{
+    padding:12px;
+    margin:5px;
+    border:none;
+    border-radius:5px;
+}
+
+.search-box button{
+    background:#ff9800;
+    color:white;
+    cursor:pointer;
+}
+
+/* Login & Register */
+
+.form-container{
+    width:360px;
+    margin:80px auto;
+    background:#ffffff;
+    padding:28px;
+    border-radius:12px;
+    box-shadow:0 12px 30px rgba(8,38,71,0.08);
+}
+
+.form-container h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.form-container input{
+    width:100%;
+    padding:12px 14px;
+    margin:10px 0;
+    border:1px solid #e6e9ef;
+    border-radius:8px;
+}
+
+.form-container button{
+    width:100%;
+    padding:12px;
+    background:#007bff;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:8px;
+    font-weight:600;
+}
+
+.form-container p{
+    text-align:center;
+    margin-top:15px;
+}
+
+/* Footer */
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* Ticket page */
+#ticketInfo{
+    background:#fff;
+    padding:18px;
+    border-radius:10px;
+    box-shadow:0 12px 30px rgba(8,38,71,0.06);
+    color:#222;
+}
+
+/* Styled ticket card */
+.ticket-card{
+    display:flex;
+    gap:18px;
+    align-items:stretch;
+    border-radius:14px;
+    overflow:hidden;
+}
+.ticket-left, .ticket-right{
+    padding:18px;
+    background:linear-gradient(180deg,#ffffff,#f7fbff);
+}
+.ticket-left{
+    flex:1.6;
+}
+.ticket-right{
+    width:180px;
+    background:linear-gradient(180deg,#fafafa,#eef6ff);
+    border-left:2px dashed rgba(0,0,0,0.08);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+.ticket-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px;
+}
+.badge{
+    background:#046c29;
+    color:white;
+    padding:6px 10px;
+    border-radius:8px;
+    font-weight:700;
+    font-size:13px;
+}
+.ticket-row{display:flex;justify-content:space-between;margin:8px 0}
+.ticket-row .label{color:#6b7280;font-size:12px}
+.ticket-row .value{font-weight:600}
+.barcode{
+    height:56px;
+    background:repeating-linear-gradient(90deg, #222 0 2px, #fff 2px 6px);
+    border-radius:6px;
+}
+
+/* small screens */
+@media (max-width:640px){
+    .ticket-card{flex-direction:column}
+    .ticket-right{width:100%;border-left:none;border-top:2px dashed rgba(0,0,0,0.06)}
+}
+
+/* Search + Seat styles */
+.alert{
+    background:rgba(255,255,255,0.85);
+    color:#222;
+    border:1px solid rgba(255,255,255,0.7);
+    padding:12px 16px;
+    border-radius:12px;
+    margin:16px 0;
+    max-width:720px;
+}
+.bus-list{
+    max-width:920px;
+    margin:100px auto 40px;
+    padding:0 18px;
+}
+.bus-list h2{
+    text-align:center;
+    margin-bottom:18px;
+    font-size:26px;
+    color:#222;
+}
+.bus-card{
+    background:#fff;
+    padding:16px 18px;
+    margin:16px 0;
+    border-radius:10px;
+    box-shadow:0 8px 24px rgba(13,38,76,0.06);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+.bus-card-left{flex:1}
+.bus-brand{font-size:20px;font-weight:700;color:#12263f}
+.bus-route{margin:8px 0;color:#5d6a85;font-size:15px}
+.bus-meta{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-block;background:rgba(0,123,255,0.1);color:#0056b3;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.bus-card button, .bus-card-right a button{padding:12px 18px;background:#007bff;color:#fff;border:none;border-radius:999px;cursor:pointer;transition:transform .12s ease, background .12s ease, box-shadow .12s ease;box-shadow:0 12px 28px rgba(0,123,255,0.18)}
+.bus-card button:hover, .bus-card-right a button:hover{transform:translateY(-3px);background:#0056d6;box-shadow:0 18px 32px rgba(0,123,255,0.22)}
+.search-summary-card{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:12px;background:linear-gradient(135deg,rgba(0,123,255,0.12),rgba(18,39,63,0.05));padding:16px;border-radius:14px;box-shadow:0 12px 30px rgba(13,38,76,0.04)}
+.search-summary-card div{font-size:14px;color:#1f2d47;font-weight:600}
+.search-summary-card div strong{color:#0d47a1}
+.seat-title{text-align:center;margin-top:24px;font-size:22px;color:#222}
+.seat-area{max-width:900px;margin:18px auto;padding:0 18px}
+.seat-container{display:flex;gap:18px;align-items:flex-start;justify-content:center}
+.seat-container .col{display:flex;flex-direction:column;gap:10px}
+.aisle{width:40px}
+.seat{width:66px;height:56px;background:#fff;border:1px solid #e6eefb;display:flex;align-items:center;justify-content:center;border-radius:8px;cursor:pointer;box-shadow:0 6px 14px rgba(14,30,50,0.04);transition:transform .12s ease, box-shadow .12s ease, background .12s ease;font-weight:600;color:#12263f}
+.seat:hover{transform:translateY(-6px)}
+.seat.selected{background:#00c853;color:#fff;box-shadow:0 14px 28px rgba(0,200,83,0.12)}
+.seat.reserved{background:#ffd7e6;color:#922b7c}
+.seat.booked{background:#f3f4f6;color:#9aa3b2;border-style:solid;border-color:#ececec;cursor:not-allowed}
+.legend-item{display:flex;align-items:center;gap:8px;color:#333;font-weight:600}
+.legend-box{width:18px;height:12px;border-radius:4px;background:#fff;border:1px solid #e6eefb}
+.legend-box.selected{background:#00c853}
+.legend-box.reserved{background:#ffd7e6}
+.legend-box.booked{background:#f3f4f6}
+.booking-info{position:fixed;left:0;right:0;bottom:14px;margin:auto;max-width:920px;background:linear-gradient(90deg,#ffffff,#f7fbff);padding:12px 18px;border-radius:12px;box-shadow:0 18px 40px rgba(8,38,71,0.08)}
+.booking-compact{display:flex;gap:18px;align-items:center;justify-content:space-between}
+.booking-compact button{padding:10px 16px;background:#007bff;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:700}
+@media (max-width:640px){.ticket-card{flex-direction:column}.ticket-right{width:100%;border-left:none;border-top:2px dashed rgba(0,0,0,0.06)}.seat-container{gap:10px}.seat{width:56px;height:48px}.booking-compact{flex-direction:column;gap:10px}}
+
+/* Buttons consistent style */
+button{
+    font-family:inherit;
+}

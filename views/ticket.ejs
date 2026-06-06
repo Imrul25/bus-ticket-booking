@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Ticket</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav>
+    <div class="logo">BusTicket</div>
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+</nav>
+<div class="form-container" style="max-width:680px; margin-top:100px;">
+    <h2>Your Ticket</h2>
+    <div id="ticketInfo">
+        <div class="ticket-card">
+            <div class="ticket-left">
+                <div class="ticket-header">
+                    <div>
+                        <div style="font-size:18px;font-weight:700"><%= booking.bus_name %></div>
+                        <div style="color:#6b7280"><%= booking.route %></div>
+                    </div>
+                    <div class="badge">CONFIRMED</div>
+                </div>
+                <div class="ticket-row"><div class="label">Passenger</div><div class="value"><%= booking.user_name || booking.user_email %></div></div>
+                <div class="ticket-row"><div class="label">Seat</div><div class="value"><%= booking.seat %></div></div>
+                <div class="ticket-row"><div class="label">Departure</div><div class="value"><%= booking.depart_time %></div></div>
+                <div class="ticket-row"><div class="label">Fare</div><div class="value"><%= booking.fare %> Tk</div></div>
+                <div class="ticket-row"><div class="label">Booking ID</div><div class="value"><%= booking.booking_code %></div></div>
+                <div style="margin-top:12px;color:#6b7280;font-size:12px">Please arrive 15 minutes before departure.</div>
+            </div>
+            <div class="ticket-right">
+                <div class="barcode" aria-hidden="true"></div>
+                <div style="text-align:center;font-size:12px;color:#6b7280">Show this screen at boarding</div>
+            </div>
+        </div>
+    </div>
+    <div style="text-align:center; margin-top:20px;">
+        <a href="/" style="text-decoration:none;"><button style="padding:12px 20px;">Done</button></a>
+    </div>
+</div>
+</body>
+</html>

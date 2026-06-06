@@ -1,0 +1,20 @@
+# Node
+node_modules/
+.env
+.DS_Store
+npm-debug.log*
+/yarn-error.log*
+
+# Build / IDE
+dist/
+.vscode/
+
+# Database files
+*.sqlite
+
+# Exclude archive static assets (do not push large binary assets)
+archive-static/
+
+# Logs
+logs/
+*.log
